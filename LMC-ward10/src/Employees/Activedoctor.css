@@ -21,8 +21,8 @@
 .doctor-hero {
   background: linear-gradient(
     135deg,
-    #0066a1,
-    #008c95
+    #176b54,
+    #00523c
   );
 
   padding: 75px 20px;
@@ -84,9 +84,6 @@
 }
 
 
-/* ================================
-   BREADCRUMB
-================================ */
 
 .breadcrumb {
   display: flex;
@@ -106,9 +103,6 @@
 }
 
 
-/* ================================
-   SECTION
-================================ */
 
 .doctors-section {
   padding: 35px 0 80px;

@@ -1,94 +1,178 @@
-import { useState } from 'react'
+
+import { useState } from "react";
 import logo from "../../assets/ward10-logo.png";
-import { Link } from 'react-router-dom';
-import './NavBar.css'
-function NavBar(){
-    const [menuOpen, setMenuOpen] = useState(false);
+import { Link } from "react-router-dom";
+import "./NavBar.css";
 
-    return(<>
-    <nav className="Nav-Bar">
+function NavBar() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    <div className='top'>
-    <p className="Heading">📞 ०१ - ५९०२५१६ · ✉ ward10@lmc.gov.np</p>
-    <p>ललितपुर महानगरपालिका · वडा नं. १०</p>
-    </div>
+  const closeMenu = () => setMenuOpen(false);
 
-    <div className='maindiv'>
-    <div className='manage-logo'>
-    <img src={logo} alt="Ward-10Logo" className='logo'/>
-    <p><b>ललितपुर महानगरपालिका</b> <br />
-   १० नं. वडा कार्यालय <br />
-    ज्वागल, कोपुण्डोल, ललितपुर बागमती प्रदेश, नेपाल</p>
-    </div>
+  const navLinks = [
+    { name: "गृहपृष्ठ", path: "/" },
+    { name: "हाम्रो बारेमा", path: "/about" },
+    { name: "कर्मचारी", path: "/Employee" },
+    { name: "चिकित्सक", path: "/Activedoctor" },
+    { name: "सूचना", path: "/Notice" },
+    { name: "समाचार", path: "/News" },
+    { name: "कार्यक्रम", path: "/events" },
+    { name: "स्थानहरू", path: "/places" },
+  ];
 
-    <button className='hamburger' onClick={() => setMenuOpen(true)} aria-label="Open navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+  const secondaryLinks = [
+    "व्यवसाय",
+    "लेख",
+    "ग्यालरी",
+    "प्रकाशन",
+    "बिदा",
+    "ल्याब रिपोर्ट",
+    "गुनासो",
+    "घटना दर्ता",
+  ];
 
-<ul>
-    <li><Link to="/">गृहपृष्ठ</Link></li>
-    <li><Link to="/about">हाम्रो बारेमा</Link></li>
-    <li><Link to="/Employee">कर्मचारी</Link></li>
-    <li><Link to="/Activedoctor">चिकित्सक</Link></li>
-    <li><Link to="/Notice">सूचना</Link></li>
-    <li><Link to="/News">समाचार</Link></li>
-    <li><Link to="/events">कार्यक्रम</Link></li>
-    <li><Link to="/location">स्थानहरू</Link></li>
-</ul>
-     </div>
-     <hr />
-    </nav>
+  return (
+    <>
+      <nav className="Nav-Bar">
 
-    <nav className='secondaryNav'>
-    <ul>
-     <li><a href="">व्यवसाय</a></li>
-     <li><a href="">लेख</a></li>
-     <li><a href="">ग्यालरी</a></li>
-     <li><a href="">प्रकाशन</a></li>
-     <li><a href="">बिदा</a></li>
-     <li><a href="">ल्याब रिपोर्ट</a></li>
-     <li><a href="">गुनासो</a></li>
-     <li><a href="">घटना दर्ता</a></li>
-     <li><a href="" className='glow'>अनलाइन आवेदन</a></li>
-     </ul>
-    </nav>
+        {/* Top Contact Bar */}
+        <div className="top">
+          <p className="Heading">
+            📞 ०१ - ५९०२५१६ · ✉ ward10@lmc.gov.np
+          </p>
 
-    {/* Mobile / Tablet full menu overlay */}
-    <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-        <div className='mobile-menu-header'>
-            <img src={logo} alt="Ward-10Logo" className='logo'/>
-            <div className='mobile-menu-text'>
-                <p><b>Lalitpur metropolis</b></p>
-                <p>10 no. Wada office</p>
-                <p>Jamegal, kupondole, Lalitpur Bagmati Pradesh, Nepal</p>
-            </div>
-            <button className='close-btn' onClick={() => setMenuOpen(false)} aria-label="Close navigation">✕</button>
+          <p>
+            ललितपुर महानगरपालिका · वडा नं. १०
+          </p>
         </div>
 
-        <ul className='mobile-nav-grid'>
-            <li><Link to="/" className='pill'>HomePage</Link></li>
-            <li><Link to="/about">About-Us</Link></li>
-            <li><Link to="/Employee">Staff</Link></li>
-            <li><Link to="/Activedoctor">Physician</Link></li>
-            <li><Link to="/Notice">Information</Link></li>
-            <li><Link to="/News">News</Link></li>
-            <li><Link to="">Program</Link></li>
-            <li><Link to="">Location</Link></li>
-            <li><Link to="">Business</Link></li>
-            <li><Link to="">Article</Link></li>
-            <li><Link to="">Gallery</Link></li>
-            <li><Link to="">Publication</Link></li>
-            <li><Link to="">Holiday</Link></li>
-            <li><Link to="">Lab-Report</Link></li>
-            <li><Link to="">Complaint</Link></li>
-            <li><Link to="">Event-Registration</Link></li>
+        {/* Main Navigation */}
+        <div className="maindiv">
+
+          <Link to="/" className="manage-logo" onClick={closeMenu}>
+            <img
+              src={logo}
+              alt="Ward 10 Logo"
+              className="logo"
+            />
+
+            <p>
+              <b>ललितपुर महानगरपालिका</b>
+              <br />
+              १० नं. वडा कार्यालय
+              <br />
+              ज्वागल, कोपुण्डोल, ललितपुर
+              बागमती प्रदेश, नेपाल
+            </p>
+          </Link>
+
+          <button
+            className="hamburger"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.path}>
+                <Link to={link.path}>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+        </div>
+
+        <hr />
+
+      </nav>
+
+      {/* Secondary Navigation */}
+      <nav className="secondaryNav">
+        <ul>
+          {secondaryLinks.map((link) => (
+            <li key={link}>
+              <a href="#">{link}</a>
+            </li>
+          ))}
+
+          <li>
+            <a href="#" className="glow">
+              अनलाइन आवेदन
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      {/* Mobile / Tablet Menu */}
+      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
+
+        <div className="mobile-menu-header">
+
+          <img
+            src={logo}
+            alt="Ward 10 Logo"
+            className="logo"
+          />
+
+          <div className="mobile-menu-text">
+            <p><b>Lalitpur Metropolitan City</b></p>
+            <p>10 No. Ward Office</p>
+            <p>Jawagal, Kupondole, Lalitpur, Nepal</p>
+          </div>
+
+          <button
+            className="close-btn"
+            onClick={closeMenu}
+            aria-label="Close navigation"
+          >
+            ✕
+          </button>
+
+        </div>
+
+        <ul className="mobile-nav-grid">
+          {navLinks.map((link) => (
+            <li key={link.path}>
+              <Link to={link.path} onClick={closeMenu}>
+                {link.name}
+              </Link>
+            </li>
+          ))}
+
+          {secondaryLinks.map((link) => (
+            <li key={link}>
+              <a href="#" onClick={closeMenu}>
+                {link}
+              </a>
+            </li>
+          ))}
         </ul>
 
-        <a href="" className='mobile-glow'>Online Application</a>
-    </div>
-    </>);
+        <a
+          href="#"
+          className="mobile-glow"
+          onClick={closeMenu}
+        >
+          Online Application
+        </a>
+
+      </div>
+
+      {menuOpen && (
+        <div
+          className="menu-backdrop"
+          onClick={closeMenu}
+        />
+      )}
+    </>
+  );
 }
 
 export default NavBar;

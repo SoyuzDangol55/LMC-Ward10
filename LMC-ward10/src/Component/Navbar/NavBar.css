@@ -1,245 +1,317 @@
 *{
-    margin:0px;
-    padding:0px;
+margin: 0;
+padding: 0;
+}
+.Nav-Bar {
+  width: 100%;
+  background: #ffffff;
+  position: relative;
+  z-index: 1001;
 }
 
-.top{
- background: linear-gradient(to right, #240b36, #c31432);
- color:white;
- font-size: smaller;
- padding:10px;
- display:flex;
- justify-content:space-between;
-}
-.top p{
-    margin:0px 30px 0px 40px;
+.top {
+  min-height: 38px;
+  padding: 0 5%;
+  background: #123e32;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
 }
 
-.logo{
-    height:75px;
-    width:auto;
+.top p {
+  margin: 0;
 }
 
 .maindiv {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background-color: white;
-    
+  max-width: 1450px;
+  min-height: 105px;
+  padding: 12px 4%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .manage-logo {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #183c30;
+  flex-shrink: 0;
 }
 
-.logo {
-    width: 80px;
-    height: 80px;
+.manage-logo .logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
 }
 
 .manage-logo p {
-    margin: 0;
-    line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
 }
 
-.maindiv ul {
-    display: flex;
-    list-style: none;
-    gap: 25px;
-    margin: 0;
-    padding: 0;
+.manage-logo p b {
+  font-size: 15px;
 }
 
-.maindiv ul li a {
-    text-decoration: none;
-    color: black;
-    font-weight: 500;
-    transition: 0.3s ease;
+.maindiv > ul {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.maindiv ul li a:hover {
-    background-color:rgb(107, 3, 3);
-    color:white;
-    padding:10px;
-    border-radius:10px;
-}
-.secondaryNav{
-    background-color: rgb(228, 227, 226);
-}
-.secondaryNav ul{
-     display: flex;
-     justify-content:end;
-    list-style: none;
-    gap: 25px;
-    margin: 0px 40px 0px 0px;
-    padding: 10px;
-
+.maindiv > ul a {
+  text-decoration: none;
+  color: #3a3939;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.2s;
 }
 
-
-.secondaryNav ul li a{
-     text-decoration: none;
-     color: black;
-    font-weight: 500;
+.maindiv > ul a:hover {
+  background-color: #19835f;
+  padding:20px;
+  border-radius: 5px;
+  color: white;
 }
 
-.secondaryNav ul li a.glow{
-    color:rgb(255, 237, 237);
+.Nav-Bar hr {
+  border: none;
+  border-top: 1px solid #e8eeea;
+  margin: 0;
 }
 
-.secondaryNav ul li a:hover{
-    color:red;
-}
-
-.secondaryNav ul li a.glow:hover{
-   color:white;
-}
-
-
-.glow {
-    display: inline-block;
-    padding:5px 8px 5px 8px;
-    background: #ff1d1d;
-    border-radius: 8px;
-    animation: bounce 1s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-.Nav-Bar {
-    position: sticky;
-    top: 0;
-    z-index: 1001;
-    background-color: white; /* so content doesn't show through while scrolling */
-}
+/* Secondary Navigation */
 
 .secondaryNav {
-    position: sticky;
-    top: 150px; /* height of .Nav-Bar (top + maindiv + hr) — adjust to match your actual height */
-    z-index: 1000;
+  background: #f7f9f7;
+  padding: 0 4%;
 }
 
-/* Hamburger button - added, nothing existing changed */
+.secondaryNav ul {
+  max-width: 1400px;
+  min-height: 48px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.secondaryNav a {
+  text-decoration: none;
+  color: #3a3939;
+  font-size: 14px;
+  font-weight:900;
+}
+
+.secondaryNav a:hover {
+  color: #176b54;
+}
+
+.secondaryNav .glow,
+.mobile-glow {
+  background: #176b54;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 5px;
+}
+
+/* Hamburger */
+
 .hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 28px;
-    height: 20px;
-    background: none;
-    border: none;
-    cursor: pointer;
+  display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px;
 }
 
 .hamburger span {
-    display: block;
-    height: 3px;
-    width: 100%;
-    background-color: black;
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #123e32;
+  margin: 5px 0;
+  border-radius: 3px;
 }
 
-/* Mobile menu overlay */
+/* Mobile Menu */
+
 .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: white;
-    z-index: 2000;
-    overflow-y: auto;
-    flex-direction: column;
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: min(420px, 90%);
+  height: 100dvh;
+  background: white;
+  z-index: 1003;
+  padding: 22px;
+  overflow-y: auto;
+  transition: right 0.3s ease;
 }
 
 .mobile-menu.open {
-    display: flex;
+  right: 0;
 }
 
 .mobile-menu-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 20px;
-    border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e9eeeb;
+  padding-bottom: 20px;
 }
 
 .mobile-menu-header .logo {
-    width: 60px;
-    height: 60px;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.mobile-menu-text {
+  flex: 1;
 }
 
 .mobile-menu-text p {
-    margin: 2px 0;
-    font-size: 13px;
-    color: #333;
+  font-size: 11px;
+  color: #52635a;
+  margin: 4px 0;
+}
+
+.mobile-menu-text p b {
+  color: #123e32;
+  font-size: 13px;
 }
 
 .close-btn {
-    margin-left: auto;
-    background: none;
-    border: none;
-    font-size: 22px;
-    cursor: pointer;
-    color: black;
+  background: #edf4ef;
+  color: #123e32;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 17px;
 }
 
 .mobile-nav-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 30px;
-    padding: 25px 20px;
-    margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 25px 0;
+  list-style: none;
 }
 
-.mobile-nav-grid li a {
-    text-decoration: none;
-    color: black;
-    font-weight: 600;
-    display: block;
+.mobile-nav-grid a {
+  display: block;
+  padding: 13px 9px;
+  text-align: center;
+  text-decoration: none;
+  color: #304b3e;
+  background: #f1f6f2;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.mobile-nav-grid li a.pill {
-    background-color: rgb(107, 3, 3);
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
-    display: inline-block;
+.mobile-nav-grid a:hover {
+  background: #dcece1;
 }
 
 .mobile-glow {
-    text-decoration: none;
-    text-align: center;
-    color: white;
-    font-weight: 600;
-    background: #ff1d1d;
-    margin: 10px 20px 30px 20px;
-    padding: 14px;
-    border-radius: 30px;
-    animation: bounce 1s infinite;
+  display: block;
+  text-align: center;
+  text-decoration: none;
 }
 
-/* Show hamburger, hide desktop nav on tablet/mobile */
-@media (max-width: 900px) {
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1002;
+}
 
-    .hamburger {
-        display: flex;
-        margin-left: auto;
-    }
+/* Responsive */
 
-    .maindiv ul,
-    .secondaryNav ul {
-        display: none;
-    }
+@media (max-width: 1100px) {
+  .maindiv > ul {
+    gap: 11px;
+  }
+
+  .maindiv > ul a {
+    font-size: 11px;
+  }
+
+  .manage-logo .logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .manage-logo p {
+    font-size: 10px;
+  }
+
+  .manage-logo p b {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 850px) {
+  .top {
+    padding: 10px 4%;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .maindiv {
+    min-height: 85px;
+  }
+
+  .maindiv > ul,
+  .secondaryNav {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px 16px;
+  }
+
+  .maindiv {
+    padding: 10px 16px;
+  }
+
+  .manage-logo .logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .manage-logo p {
+    font-size: 9px;
+  }
+
+  .manage-logo p b {
+    font-size: 12px;
+  }
 }

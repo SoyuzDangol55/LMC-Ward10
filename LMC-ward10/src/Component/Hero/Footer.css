@@ -24,11 +24,7 @@
 
     gap: 30px;
 
-    background: linear-gradient(
-        135deg,
-        #12335f,
-        #1b477d
-    );
+ background: #176b54;
 
     color: white;
 }
@@ -130,7 +126,7 @@
 .footer {
     width: 100%;
 
-    background: #19345f;
+    background: #176b54;
 
     color: white;
 }
@@ -278,7 +274,12 @@
 
     color: #f2a900;
 }
-
+hr{
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0;
+}
 
 /* ========================================
    COPYRIGHT
